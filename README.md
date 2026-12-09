@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Digidex Notes
 
-## Getting Started
+## Fetching in a component
+- A fetch goes in `useEffect`, because the effect runs AFTER the initial render
+- The function handed to `useEffect` can not be `async`. Put a named `async` function inside it. 
+- The result has to go into a useState. useState is what asks for the component rerender
 
-First, run the development server:
+## Images
+- Files in `public/` are served from the root. `public/blobmon.png` is `/blobmon.png`
+- `next/image` wants the REAL size of the file. CSS classes decide how big it looks
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Props 
+- PROPS are the values a component is handed by whoever used it. Short for properties
+- A component is a function. Props are its parameter. 
+- They arrive as an object, so `props.name`
+- Written like HTML attributes. `<DigimonCard name={digimon.name} />` 
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## One-way data flow
+- Data goes down, parents to child, and only down
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deconstruction
+- `({ name, level }): DigimonCardProps)` pulls named values out of the object
+- The braces are a list of names to pull out. 
+- The names have to match existing properties exactly
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Composition
+- Building a page out of smaller components
 
-## Learn More
+## Controlled component
+- Controlled component: the input does not keep its own value. The useState does. 
+- `value={search}` is what the input shows. `onChange` is how the input knows to update
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Ternary
+- `condition ? true result : false result`
+- simplified `if else` statement
+- A ternary fits inside the JSX markup. A if else statement does not
